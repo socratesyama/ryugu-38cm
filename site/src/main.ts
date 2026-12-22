@@ -1,5 +1,4 @@
 import * as THREE from 'three';
-import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { Terrain } from './terrain';
 import { Rocks } from './rocks';
 import { Clock, Sun, utcToEt, fmtJST, jstDate, MISSION_T0, MISSION_T1, initialMissionMs } from './time';
@@ -29,7 +28,7 @@ import './mobile.css';
 const $ = (id: string) => document.getElementById(id)!;
 const canvas = $('gl') as HTMLCanvasElement;
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
-renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setPixelRatio(Math.min(devicePixelRatio, matchMedia('(pointer:coarse)').matches ? 1.5 : 2));
 const scene = new THREE.Scene(); const camera = new THREE.PerspectiveCamera(70, 1, 0.05, 6000); scene.add(camera);
 const hud = new Hud(), hint = new Hint(), card = new Card(), viewer = new Viewer(), sound = new Sound(); const library = new Library();
 function resize() { renderer.setSize(innerWidth, innerHeight, false); camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); }
@@ -104,7 +103,8 @@ async function boot() {
   mascot = new MascotReplay({ pos: mpos, imgs: mascam.images, mara, mag } as MascotData);
   library.init().then(() => library.attach(l2cs, mascam.images, samples, sp)).catch(e => console.warn('library', e));
   buildExtras(); buildDust(); bump(30);
-  const loader = new GLTFLoader(); try { const gl2 = await loader.loadAsync(url('assets/hayabusa2_spacecraft.glb')); scMesh = gl2.scene; scMesh.visible = false; scene.add(scMesh); } catch (e) { console.warn('glb', e); }
+  // 探査機モデルは起動を止めずに裏で読み込む
+  import('three/examples/jsm/loaders/GLTFLoader.js').then(async ({ GLTFLoader }) => { const gl2 = await new GLTFLoader().loadAsync(url('assets/hayabusa2_spacecraft.glb')); scMesh = gl2.scene; scMesh.visible = false; scene.add(scMesh); }).catch(e => console.warn('glb', e));
   // P1-2: イベント（時刻は現地太陽時12時、TD1は公表接地時刻）
   events = buildEvents(ev, locmap, world.pois, sun, TD1_MS, MISSION_T0, MISSION_T1);
   eventUi = new EventUi(card, viewer, events, gl, {
@@ -992,7 +992,7 @@ function recordNow() { exportSession(session); hint.show(t().rec_saved, false, 2
   // callsign + landing
   let n = 0; try { n = +(localStorage.getItem('ryugu_cs') ?? (Math.floor(hash2(Date.now() % 100000, 1, 5) * 9000) + 1000)); localStorage.setItem('ryugu_cs', String(n)); } catch { n = 4242; }
   session.callsign = `HYB2-WALK-${String(n).padStart(4, '0')}`; const T = t(); const g0 = bodyToGeo(P.dir); const up0 = eyeUp(P.dir);
-  P.fwd = v3.norm(v3.cross(up0, [1, 0, 0])); P.stand = groundAt(P.dir); Intro.line(T.callsign_fmt(session.callsign, 5)); await new Promise(r => setTimeout(r, 1400)); Intro.off();
+  P.fwd = v3.norm(v3.cross(up0, [1, 0, 0])); P.stand = groundAt(P.dir); Intro.line(T.callsign_fmt(session.callsign, 5)); await new Promise(r => setTimeout(r, 500)); Intro.off();
   hint.show(matchMedia('(pointer:coarse)').matches ? T.hint_keys_touch : T.hint_keys, true, 20000); setTimeout(() => hint.show(T.m01, true, 10000), 20500);
   lastInput = performance.now(); window.setTimeout(welcome, 10000);
 })();
