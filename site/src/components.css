@@ -1,0 +1,7 @@
+/* 共通コンポーネント。色・角丸は style.css の :root だけで定義する */
+.ui-btn{min-height:44px;padding:0 var(--s3);border:1px solid var(--border-hi);border-radius:var(--s1);
+  background:rgb(var(--accent-rgb) / .08);color:var(--fg);font:inherit;cursor:pointer;
+  transition:background var(--t-fast) var(--ease),border-color var(--t-fast) var(--ease)}
+.ui-btn:hover{border-color:var(--accent);background:rgb(var(--accent-rgb) / .14)}
+.ui-btn:focus-visible{outline:2px solid var(--ring);outline-offset:2px}
+.ui-btn--primary{border-color:var(--accent);background:rgb(var(--accent-rgb) / .18);color:var(--accent-hi)}

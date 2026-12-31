@@ -8,7 +8,7 @@
   --bg:#0B0B10; --fg:#F8FAFC; --fg-dim:#C7CDD6;
   --card:#1E1E23; --card-glass:rgba(30,30,38,.86);
   --muted:#94A3B8; --border:#1E293B; --border-hi:#334155;
-  --accent:#3B82F6; --accent-hi:#60A5FA; --accent-ink:#0B0B10;
+  --accent:#3B82F6; --accent-rgb:59 130 246; --accent-hi:#60A5FA; --accent-ink:#0B0B10;
   --amber:#E8A33D; --amber-dim:#B98A2F;
   --ring:#F8FAFC; --destructive:#EF4444;
   /* type */
@@ -25,7 +25,7 @@
   --edge-l:max(16px,env(safe-area-inset-left)); --edge-r:max(16px,env(safe-area-inset-right));
   --edge-t:max(16px,env(safe-area-inset-top)); --edge-b:max(8px,env(safe-area-inset-bottom));
   --dock:84px;                       /* 下部: フッター+時間スライダーの上端 */
-  --panel-bg:rgba(11,11,16,.66); --panel-bg-hi:rgba(11,11,16,.82);
+  --panel-bg:rgba(11,11,16,.86); --panel-bg-hi:rgba(11,11,16,.94);
   --fs-min:12px;                     /* 本文・HUD・ラベルの最小サイズ */
 }
 @media (pointer:coarse){:root{--dock:112px}}
@@ -72,8 +72,6 @@ a{color:var(--accent-hi)}
 #card.welcome h2{font-size:14px;margin-bottom:.35em}
 #card.welcome .welcome-lede{color:var(--muted);font-size:12px;margin:.2em 0 .8em}
 #card.welcome .eva{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-#card.welcome .eva button{min-height:44px;border:1px solid var(--border-hi);border-radius:var(--s1);background:rgba(59,130,246,.08);color:var(--fg);font:inherit;cursor:pointer}
-#card.welcome .eva button.hot{border-color:var(--accent);background:rgba(59,130,246,.18);color:var(--accent-hi)}
 #card h2{margin:0 0 .5em;font:400 15px/1.5 var(--font-hud);color:var(--accent-hi);letter-spacing:.06em;
   padding-bottom:.4em;border-bottom:1px solid var(--border)}
 #card p{margin:.35em 0}
@@ -81,9 +79,9 @@ a{color:var(--accent-hi)}
 #card .q button{display:block;width:100%;text-align:left;margin:.2em 0;padding:var(--s1) var(--s2);
   background:none;border:0;border-radius:var(--s1);color:var(--fg);font:inherit;cursor:pointer;
   transition:background var(--t-fast) var(--ease),color var(--t-fast) var(--ease)}
-#card .q button:hover{background:rgba(59,130,246,.14)}
+#card .q button:hover{background:rgb(var(--accent-rgb) / .14)}
 #card .q button:disabled{cursor:default;opacity:.85}
-#card .q button.ok{color:var(--accent-hi);background:rgba(59,130,246,.12)}
+#card .q button.ok{color:var(--accent-hi);background:rgb(var(--accent-rgb) / .12)}
 #card .q button.no{color:var(--destructive);background:rgba(239,68,68,.08)}
 #card .q button.no.shake{animation:qshake .4s var(--ease)}
 @keyframes qshake{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px)}50%{transform:translateX(4px)}75%{transform:translateX(-2px)}}
@@ -103,10 +101,10 @@ a{color:var(--accent-hi)}
 #card.lib{max-height:72vh;overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--border-hi) transparent}
 #card h3{margin:var(--s4) 0 var(--s1);font:400 12px/1.5 var(--font-hud);color:var(--muted);letter-spacing:.14em;text-transform:uppercase}
 #card .lrow{display:flex;justify-content:space-between;align-items:center;gap:var(--s3);width:100%;margin:.12em 0;
-  padding:var(--s1) var(--s2);background:rgba(59,130,246,.05);border:1px solid transparent;border-radius:var(--s1);
+  padding:var(--s1) var(--s2);background:rgb(var(--accent-rgb) / .05);border:1px solid transparent;border-radius:var(--s1);
   color:var(--fg);font:12px/1.6 var(--font-body);text-align:left;cursor:pointer;
   transition:background var(--t-fast) var(--ease),border-color var(--t-fast) var(--ease)}
-#card .lrow:hover,#card .lrow:focus-visible{background:rgba(59,130,246,.16);border-color:rgba(59,130,246,.4)}
+#card .lrow:hover,#card .lrow:focus-visible{background:rgb(var(--accent-rgb) / .16);border-color:rgb(var(--accent-rgb) / .4)}
 #card .lrow .n{color:var(--muted);white-space:nowrap}
 #card .lnote{font:11px/1.6 var(--font-body);color:var(--muted);margin:.15em 0}
 #card .ltab{font:12px/1.6 var(--font-body);border-collapse:collapse;margin:var(--s2) 0}
@@ -129,18 +127,18 @@ a{color:var(--accent-hi)}
 #icons{position:fixed;right:max(16px,env(safe-area-inset-right));top:50%;transform:translateY(-50%);
   display:flex;flex-direction:column;gap:var(--s2);z-index:6}
 #icons button{width:44px;height:44px;padding:9px;background:var(--panel-bg);border:1px solid var(--border);
-  border-radius:var(--radius);opacity:.75;cursor:pointer;
+  border-radius:var(--radius);opacity:1;cursor:pointer;
   -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
   transition:opacity var(--t-fast) var(--ease),border-color var(--t-fast) var(--ease),box-shadow var(--t-fast) var(--ease),transform var(--t-fast) var(--ease)}
-#icons button:hover{opacity:1;border-color:var(--accent);box-shadow:0 0 12px rgba(59,130,246,.35)}
+#icons button:hover{opacity:1;border-color:var(--accent);box-shadow:0 0 12px rgb(var(--accent-rgb) / .35)}
 #icons button:active{transform:scale(.94)}
-#icons button.active{opacity:1;border-color:var(--accent);box-shadow:0 0 10px rgba(59,130,246,.3) inset}
+#icons button.active{opacity:1;border-color:var(--accent);box-shadow:0 0 10px rgb(var(--accent-rgb) / .3) inset}
 #icons button:focus-visible{outline:2px solid var(--ring);outline-offset:2px;opacity:1}
 #icons svg{width:100%;height:100%;fill:none;stroke:var(--accent-hi);stroke-width:1.5;stroke-linecap:round}
 
 /* ---- フッター（チップ化: 明るい地表でも視認性を確保） ---- */
 #foot{position:fixed;left:50%;transform:translateX(-50%);bottom:6px;text-align:center;font:10px var(--font-jp);
-  color:var(--fg-dim);z-index:4;padding:3px 12px;background:rgba(11,11,16,.55);border:1px solid var(--border);
+  color:var(--fg-dim);z-index:4;padding:3px 12px;background:var(--panel-bg);border:1px solid var(--border);
   border-radius:var(--s1);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 #foot a{color:var(--fg)}
 
@@ -161,7 +159,7 @@ a{color:var(--accent-hi)}
     border:1px solid var(--border-hi);border-radius:50%;z-index:6;background:rgba(11,11,16,.3);
     -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
   #knob{position:absolute;left:35px;top:35px;width:40px;height:40px;border-radius:50%;
-    background:rgba(59,130,246,.4);border:1px solid var(--accent)}
+    background:rgb(var(--accent-rgb) / .4);border:1px solid var(--accent)}
   #hopbtn{display:block;position:fixed;right:max(24px,env(safe-area-inset-right));bottom:118px;width:56px;height:56px;
     border-radius:50%;border:1px solid var(--accent);background:var(--panel-bg);color:var(--accent-hi);font-size:20px;z-index:6;
     -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
@@ -179,12 +177,12 @@ a{color:var(--accent-hi)}
   top:18px;height:2px;background:var(--border-hi)}
 #tslider .ts-fill{position:absolute;left:max(18px,env(safe-area-inset-left));top:18px;height:2px;
   background:linear-gradient(90deg,var(--accent),var(--accent-hi));pointer-events:none;
-  box-shadow:0 0 8px rgba(59,130,246,.5)}
+  box-shadow:0 0 8px rgb(var(--accent-rgb) / .5)}
 #tslider .ts-handle{position:absolute;top:19px;width:3px;height:20px;transform:translate(-50%,-50%);
   background:var(--fg);border-radius:2px;pointer-events:none;
-  box-shadow:0 0 0 3px rgba(59,130,246,.35),0 0 10px rgba(59,130,246,.6);
+  box-shadow:0 0 0 3px rgb(var(--accent-rgb) / .35),0 0 10px rgb(var(--accent-rgb) / .6);
   animation:handlePulse 2.4s var(--ease) infinite}
-@keyframes handlePulse{0%,100%{box-shadow:0 0 0 3px rgba(59,130,246,.3),0 0 8px rgba(59,130,246,.45)}50%{box-shadow:0 0 0 3px rgba(59,130,246,.45),0 0 14px rgba(59,130,246,.8)}}
+@keyframes handlePulse{0%,100%{box-shadow:0 0 0 3px rgb(var(--accent-rgb) / .3),0 0 8px rgb(var(--accent-rgb) / .45)}50%{box-shadow:0 0 0 3px rgb(var(--accent-rgb) / .45),0 0 14px rgb(var(--accent-rgb) / .8)}}
 #tslider .ts-label{position:absolute;transform:translateX(-50%);top:-4px;font:10px var(--font-hud);color:var(--accent-hi);
   white-space:nowrap;opacity:0;transition:opacity var(--t-fast) var(--ease);
   padding:2px 8px;background:rgba(11,11,16,.85);border:1px solid var(--border);border-radius:var(--s1)}
@@ -194,14 +192,14 @@ a{color:var(--accent-hi)}
 #tslider .ts-mark{position:absolute;top:0;width:8px;height:8px;transform:translateX(-50%) rotate(45deg);
   background:var(--accent);cursor:pointer;border:1px solid rgba(0,0,0,.5);
   transition:box-shadow var(--t-fast) var(--ease),background var(--t-fast) var(--ease)}
-#tslider .ts-mark:hover,#tslider .ts-mark:focus-visible{background:var(--accent-hi);box-shadow:0 0 0 4px rgba(59,130,246,.3),0 0 10px rgba(59,130,246,.6)}
+#tslider .ts-mark:hover,#tslider .ts-mark:focus-visible{background:var(--accent-hi);box-shadow:0 0 0 4px rgb(var(--accent-rgb) / .3),0 0 10px rgb(var(--accent-rgb) / .6)}
 
 /* ---- P2-2 3Dミニマップ（コーナーブラケット付きフレーム） ---- */
 #mmap-small{position:fixed;right:max(16px,env(safe-area-inset-right));top:calc(max(16px,env(safe-area-inset-top)) + 76px);
   width:148px;height:148px;border-radius:var(--radius);border:1px solid var(--border-hi);
   background:rgba(10,10,14,.1);cursor:pointer;z-index:6;overflow:hidden;
   transition:border-color var(--t-fast) var(--ease),box-shadow var(--t-fast) var(--ease)}
-#mmap-small:hover,#mmap-small:focus-visible{border-color:var(--accent);box-shadow:0 0 14px rgba(59,130,246,.3)}
+#mmap-small:hover,#mmap-small:focus-visible{border-color:var(--accent);box-shadow:0 0 14px rgb(var(--accent-rgb) / .3)}
 #mmap-full{position:fixed;inset:0;z-index:7;background:rgba(5,5,9,.55);cursor:grab;touch-action:none;
   -webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
 #mmap-full .mm-bar{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;
@@ -211,7 +209,7 @@ a{color:var(--accent-hi)}
   color:var(--accent-hi);font:14px var(--font-hud);border-radius:var(--s1);padding:2px 10px;cursor:pointer;
   -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
   transition:border-color var(--t-fast) var(--ease),box-shadow var(--t-fast) var(--ease)}
-#mmap-full .mm-bar button:hover{border-color:var(--accent);box-shadow:0 0 10px rgba(59,130,246,.35)}
+#mmap-full .mm-bar button:hover{border-color:var(--accent);box-shadow:0 0 10px rgb(var(--accent-rgb) / .35)}
 /* モーダル展開中は背後に沈んだHUD類を隠す（半透明オーバーレイ越しの薄い見え残りを防止） */
 body:has(#mmap-full[style*="block"]) #hud,
 body:has(#mmap-full[style*="block"]) #icons,
@@ -241,8 +239,8 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--ring);outline-offse
 }
 
 /* 地上⇄宇宙ボタン（丸）: 黒地に白いはやぶさ2 ⇄ 白地に黒いリュウグウ */
-#spacebtn{position:fixed;right:max(16px,env(safe-area-inset-right));top:max(16px,env(safe-area-inset-top));width:132px;height:64px;padding:0;border:0;border-radius:32px;overflow:hidden;cursor:pointer;z-index:7;background:#000;box-shadow:0 0 0 2px var(--accent-hi,#E8A33D),0 0 18px rgba(59,130,246,.35);-webkit-tap-highlight-color:transparent;touch-action:manipulation}
-#spacebtn:hover{box-shadow:0 0 0 2px var(--accent-hi,#E8A33D),0 0 26px rgba(59,130,246,.65)}
+#spacebtn{position:fixed;right:max(16px,env(safe-area-inset-right));top:max(16px,env(safe-area-inset-top));width:132px;height:64px;padding:0;border:0;border-radius:32px;overflow:hidden;cursor:pointer;z-index:7;background:#000;box-shadow:0 0 0 2px var(--accent-hi,#E8A33D),0 0 18px rgb(var(--accent-rgb) / .35);-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+#spacebtn:hover{box-shadow:0 0 0 2px var(--accent-hi,#E8A33D),0 0 26px rgb(var(--accent-rgb) / .65)}
 #spacebtn:active{transform:scale(.97)}
 #spacebtn:focus-visible{outline:2px solid var(--ring,#fff);outline-offset:4px}
 
@@ -253,7 +251,7 @@ body.mascot-on #tslider{visibility:hidden}
 #mrp .mrt b{font:600 13px var(--font-hud);color:var(--accent-hi)}
 #mrp .mrt span{flex:1;min-width:200px;color:var(--fg-dim)}
 #mrp button{min-width:40px;min-height:40px;padding:0 12px;background:var(--panel-bg);border:1px solid var(--border-hi);border-radius:var(--radius);color:var(--fg);font:13px var(--font-hud);cursor:pointer}
-#mrp button:hover{border-color:var(--accent);box-shadow:0 0 10px rgba(59,130,246,.35)}
+#mrp button:hover{border-color:var(--accent);box-shadow:0 0 10px rgb(var(--accent-rgb) / .35)}
 #mrp button:focus-visible,#mrp input:focus-visible{outline:2px solid var(--ring);outline-offset:2px}
 #mrp #mr-x{margin-left:auto}
 #mrp .mrc{display:flex;gap:8px;align-items:center;margin-top:6px}
@@ -289,12 +287,12 @@ body.mascot-on #annot{display:none}
 #card .fchip.past{color:#86EFAC;border-color:#166534}
 #card .fchip.future{color:#FCD34D;border-color:#92400E}
 #card .fchip.later{color:var(--muted)}
-#card .fev{margin:.5em 0;padding:6px 10px;border-left:2px solid var(--border-hi);background:rgba(59,130,246,.05)}
+#card .fev{margin:.5em 0;padding:6px 10px;border-left:2px solid var(--border-hi);background:rgb(var(--accent-rgb) / .05)}
 #card .fevh{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font:12px var(--font-hud);color:var(--accent-hi);margin-bottom:2px}
 #card .fact{display:flex;flex-wrap:wrap;gap:8px;margin-top:var(--s3)}
-#card .fbtn{min-height:44px;padding:0 14px;border:1px solid var(--border-hi);border-radius:var(--radius);background:rgba(59,130,246,.1);color:var(--fg);font:12px var(--font-body);cursor:pointer;
+#card .fbtn{min-height:44px;padding:0 14px;border:1px solid var(--border-hi);border-radius:var(--radius);background:rgb(var(--accent-rgb) / .1);color:var(--fg);font:12px var(--font-body);cursor:pointer;
   transition:background var(--t-fast) var(--ease),border-color var(--t-fast) var(--ease)}
-#card .fbtn:hover,#card .fbtn:focus-visible{background:rgba(59,130,246,.22);border-color:var(--accent)}
+#card .fbtn:hover,#card .fbtn:focus-visible{background:rgb(var(--accent-rgb) / .22);border-color:var(--accent)}
 #card .ftab{border-collapse:collapse;font:12px/1.6 var(--font-body);margin:.5em 0;width:100%}
 #card .ftab th,#card .ftab td{padding:.25em .7em;border:1px solid var(--border);text-align:left;vertical-align:top}
 #card .ftab th{color:var(--muted);font-weight:400;white-space:nowrap}
@@ -308,7 +306,7 @@ body.mascot-on #annot{display:none}
 /* 閉じるボタン（カード右上）。どのカードでも必ず閉じられる。 */
 #card{position:fixed}
 #card .card-x{position:absolute;top:4px;right:4px;width:44px;height:44px;border:0;border-radius:50%;background:transparent;color:var(--fg-dim);font:26px/1 var(--font-body);cursor:pointer;z-index:2}
-#card .card-x:hover,#card .card-x:focus-visible{color:var(--accent-hi);background:rgba(59,130,246,.14)}
+#card .card-x:hover,#card .card-x:focus-visible{color:var(--accent-hi);background:rgb(var(--accent-rgb) / .14)}
 #card h2{padding-right:44px}
 #mmap-full .mm-bar button{min-width:44px;min-height:44px}
 @media (pointer:coarse){#mmap-full .mm-bar button{min-width:52px;min-height:52px;font-size:20px}}
@@ -381,7 +379,7 @@ body:has(#card.on) #cockpit .dash{opacity:0;pointer-events:none}
 #card.lib .card-x{position:sticky;float:right;top:0;margin:-8px -10px 0 8px}
 
 /* --- 状態の見える化: 地名ガイドのオン/オフ --- */
-#icons button[aria-pressed="true"]{opacity:1;border-color:var(--accent);box-shadow:0 0 10px rgba(59,130,246,.3) inset}
+#icons button[aria-pressed="true"]{opacity:1;border-color:var(--accent);box-shadow:0 0 10px rgb(var(--accent-rgb) / .3) inset}
 #icons button[aria-pressed="false"]{position:relative;opacity:.55}
 #icons button[aria-pressed="false"]::after{content:"";position:absolute;left:9px;right:9px;top:50%;height:2px;background:var(--accent-hi);transform:rotate(-40deg);border-radius:1px}
 
@@ -391,3 +389,7 @@ body:has(#card.on) #cockpit .dash{opacity:0;pointer-events:none}
 
 /* --- タッチ: スティックの待機表示はやめる（触れた場所に出る） --- */
 @media (pointer:coarse){#stick:not(.on){display:none}}
+
+/* カード表示中はヒントを重ねない */
+body:has(#card.on) #hint{opacity:0}
+#foot a{display:inline-block;padding:8px 4px;margin:-8px -4px}

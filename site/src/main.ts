@@ -1000,7 +1000,7 @@ function recordNow() { exportSession(session); hint.show(t().rec_saved, false, 2
 function welcome() {
   card.node.classList.add('welcome');
   card.show('どこから始めますか', `<p class="welcome-lede">2019-02-22 07:29 JST — タッチダウンの10分前</p>
-    <div class="eva"><button id="w-td1" class="hot" type="button">▶ TD1を見る</button><button id="w-walk" type="button">地表を歩く</button></div>`, undefined);
+    <div class="eva"><button id="w-td1" class="ui-btn ui-btn--primary" type="button">▶ TD1を見る</button><button id="w-walk" class="ui-btn" type="button">地表を歩く</button></div>`, undefined);
   $('w-td1').addEventListener('click', () => { card.hide(); enterTd1(); }); $('w-walk').addEventListener('click', () => card.hide());
 }
 function frameStart() { requestAnimationFrame(frame); }
